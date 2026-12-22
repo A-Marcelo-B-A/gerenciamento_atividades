@@ -1,0 +1,415 @@
+/* Inclui bordas e paddings dentro da largura total calculada */
+* {
+    box-sizing: border-box;
+}
+
+/* Fundo lilás suave e tipografia base */
+body {
+    background: #EAE0F6;
+    font-family: sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    padding: clamp(10px, 2vw, 28px);
+    color: #25256c;
+}
+
+/* Limite amplo para monitores/TVs mantendo centralização */
+.aplicacao {
+    width: 100%;
+    max-width: 2400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 1.4vw, 22px);
+}
+
+/* Cartão superior (formulário e título) */
+.topo-painel {
+    background: #FFFFFF;
+    border: clamp(8px, 0.9vw, 16px) solid #E1AFEC;
+    border-radius: clamp(24px, 2.5vw, 44px);
+    padding: clamp(16px, 1.8vw, 28px);
+    text-align: center;
+}
+
+h1 {
+    margin: 0 0 4px 0;
+    color: #25256c;
+    font-size: clamp(20px, 2.2vw, 38px);
+}
+
+.subtitulo-mes {
+    margin: 0 0 14px 0;
+    font-size: clamp(12px, 1vw, 20px);
+    font-weight: bold;
+    opacity: 0.85;
+}
+
+/* Linha de entrada: data, hora, atividade e botão */
+.barra-entrada {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+#data-tarefa,
+#hora-tarefa,
+#tarefa {
+    padding: 9px 10px;
+    border: 1px solid #D4B8C4;
+    border-radius: 8px;
+    font-size: clamp(12px, 0.9vw, 18px);
+    color: #25256c;
+}
+
+#data-tarefa {
+    width: clamp(134px, 10vw, 210px);
+    flex-shrink: 0;
+}
+
+#hora-tarefa {
+    width: clamp(98px, 7.5vw, 155px);
+    flex-shrink: 0;
+}
+
+#tarefa {
+    flex: 1;
+    max-width: 560px;
+    min-width: 0;
+}
+
+/* Estilo padrão dos botões principais (Adicionar, Limpar tela e ações) */
+button {
+    flex-shrink: 0;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #CE54E7;
+    color: #FFFFFF;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: clamp(12px, 0.9vw, 18px);
+    white-space: nowrap;
+}
+
+button:hover {
+    filter: brightness(0.95);
+}
+
+.mensagem-erro {
+    min-height: 18px;
+    margin: 8px 0 0 0;
+    font-size: clamp(12px, 0.85vw, 16px);
+    font-weight: bold;
+    color: #9E1B52;
+}
+
+/* Grade de 7 colunas no desktop/TV */
+.painel-semana {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(8px, 0.9vw, 18px);
+    align-items: stretch;
+}
+
+/* Cartão de cada dia da semana */
+.cartao-dia {
+    min-height: clamp(220px, 34vh, 520px);
+    background: #FFFFFF;
+    border: clamp(6px, 0.6vw, 12px) solid #E1AFEC;
+    border-radius: clamp(20px, 1.8vw, 36px);
+    padding: clamp(10px, 0.9vw, 18px);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Destaque visual para o dia de hoje */
+.cartao-dia.hoje {
+    border-color: #CE54E7;
+    background: #FDF7FF;
+    box-shadow: 0 8px 22px rgba(206, 84, 231, 0.18);
+    transform: translateY(-2px);
+}
+
+/* Feedback ao arrastar uma atividade sobre o cartão do dia */
+.cartao-dia.drag-over {
+    background: #F5E6FA;
+    border-color: #25256c;
+    transform: translateY(-4px);
+}
+
+.cabecalho-dia {
+    text-align: center;
+    border-bottom: 2px solid #E1AFEC;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+.cabecalho-dia-topo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.nome-dia {
+    font-size: clamp(13px, 1vw, 22px);
+    font-weight: bold;
+    color: #25256c;
+}
+
+/* Selo "Hoje" exibido apenas no cartão da data atual */
+.selo-hoje {
+    background: #CE54E7;
+    color: #FFFFFF;
+    font-size: clamp(10px, 0.68vw, 13px);
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.data-dia {
+    font-size: clamp(11px, 0.8vw, 16px);
+    color: #25256c;
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+.lista-dia {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+/* Card interno de cada atividade */
+.item-atividade {
+    background: #E1AFEC;
+    color: #25256c;
+    border-radius: 10px;
+    padding: clamp(7px, 0.65vw, 12px);
+    font-size: clamp(12px, 0.85vw, 17px);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: grab;
+}
+
+.item-atividade:active {
+    cursor: grabbing;
+}
+
+.item-atividade.arrastando {
+    opacity: 0.55;
+}
+
+.item-topo {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.item-atividade input[type="checkbox"] {
+    accent-color: #E75480;
+    cursor: pointer;
+    margin-top: 2px;
+    flex-shrink: 0;
+    width: clamp(14px, 1vw, 20px);
+    height: clamp(14px, 1vw, 20px);
+}
+
+.conteudo-tarefa {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    cursor: pointer;
+    word-break: break-word;
+}
+
+.hora-badge {
+    font-size: clamp(11px, 0.78vw, 15px);
+    font-weight: bold;
+    color: #25256c;
+    opacity: 0.9;
+}
+
+/* Pendências ficam em negrito; concluídas perdem o negrito e ganham risco */
+.titulo-tarefa {
+    font-weight: bold;
+}
+
+.feita {
+    text-decoration: line-through;
+    font-weight: normal;
+    opacity: 0.65;
+}
+
+.acoes-item {
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.btn-acao-item {
+    padding: 4px 8px;
+    font-size: clamp(10px, 0.7vw, 14px);
+    border-radius: 6px;
+    background: #25256c;
+    color: #FFFFFF;
+}
+
+.btn-excluir {
+    background: #9E1B52;
+}
+
+.edicao-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.edicao-item input {
+    width: 100%;
+    padding: 5px 6px;
+    border: 1px solid #25256c;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.edicao-acoes {
+    display: flex;
+    gap: 5px;
+    justify-content: flex-end;
+}
+
+.vazio-dia {
+    text-align: center;
+    font-size: clamp(11px, 0.8vw, 16px);
+    opacity: 0.6;
+    padding: 16px 6px;
+}
+
+/* Rodapé com contador, navegação de mês/semana e limpar */
+.rodape-painel {
+    background: #FFFFFF;
+    border: clamp(6px, 0.7vw, 14px) solid #E1AFEC;
+    border-radius: clamp(20px, 2vw, 36px);
+    padding: clamp(12px, 1vw, 22px) clamp(14px, 1.5vw, 28px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.contador {
+    font-size: clamp(12px, 0.95vw, 19px);
+    font-weight: bold;
+}
+
+.navegacao-calendario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.seletor-semanas {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-semana {
+    background: #F5E6FA;
+    color: #25256c;
+    border: 2px solid #CE54E7;
+    padding: 6px 12px;
+}
+
+.btn-semana.ativa {
+    background: #CE54E7;
+    color: #FFFFFF;
+}
+
+.btn-mes {
+    background: #25256c;
+    color: #FFFFFF;
+    padding: 6px 12px;
+    font-size: clamp(15px, 1.1vw, 22px);
+    line-height: 1;
+}
+
+/* Breakpoints: tablets em paisagem / notebooks menores */
+@media (max-width: 1180px) {
+    .painel-semana {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Breakpoints: tablets em retrato */
+@media (max-width: 860px) {
+    .painel-semana {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .barra-entrada {
+        flex-wrap: wrap;
+    }
+
+    #data-tarefa,
+    #hora-tarefa {
+        flex: 1 1 40%;
+        width: auto;
+    }
+
+    #tarefa,
+    .barra-entrada button {
+        flex: 1 1 100%;
+        max-width: none;
+    }
+}
+
+/* Breakpoints: celulares */
+@media (max-width: 599px) {
+    .painel-semana {
+        grid-template-columns: 1fr;
+    }
+
+    .cartao-dia {
+        min-height: 160px;
+    }
+
+    .rodape-painel {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .rodape-painel > button {
+        width: 100%;
+    }
+}
+
+/* Breakpoints: TVs e telas ultrawide */
+@media (min-width: 1900px) {
+    .painel-semana {
+        gap: 20px;
+    }
+
+    .cartao-dia {
+        min-height: 520px;
+    }
+}

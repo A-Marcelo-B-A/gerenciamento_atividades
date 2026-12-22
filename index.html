@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <!-- Garante escala correta em celulares, tablets e TVs -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Conecta a folha de estilos principal -->
+    <link rel="stylesheet" href="style.css">
+    <title>Agenda Semanal de Atividades</title>
+</head>
+<body>
+    <!-- Contêiner geral da aplicação -->
+    <div class="aplicacao">
+        <!-- Cabeçalho: título, mês/semana ativa e formulário de cadastro -->
+        <header class="topo-painel">
+            <div>
+                <h1>Minhas Atividades</h1>
+                <!-- Preenchido via JS com o mês/ano e a semana selecionada -->
+                <p id="subtitulo-mes" class="subtitulo-mes"></p>
+            </div>
+
+            <!-- Formulário obrigatório: data, hora e descrição da atividade -->
+            <form class="barra-entrada" onsubmit="adicionar(event)">
+                <input id="data-tarefa" type="date" aria-label="Data da atividade" required>
+                <input id="hora-tarefa" type="time" aria-label="Hora da atividade" required>
+                <input id="tarefa" type="text" placeholder="Escreva uma atividade" required>
+                <button type="submit">Adicionar</button>
+            </form>
+
+            <!-- Área de feedback para validações ou avisos do drag-and-drop -->
+            <p id="mensagem-erro" class="mensagem-erro" role="alert" aria-live="polite"></p>
+        </header>
+
+        <!-- Grade com 7 cartões (Segunda a Domingo), montada pelo script.js -->
+        <section id="painel-semana" class="painel-semana" aria-label="Painel semanal de atividades"></section>
+
+        <!-- Rodapé: contador, navegação de meses/semanas e limpeza de concluídas -->
+        <footer class="rodape-painel">
+            <span id="contador" class="contador">0 pendentes</span>
+
+            <nav class="navegacao-calendario" aria-label="Navegar entre meses e semanas">
+                <button type="button" class="btn-mes" onclick="mudarMes(-1)" aria-label="Mês anterior" title="Mês anterior">‹</button>
+                <!-- Botões 1..4 (ou 5) gerados dinamicamente -->
+                <div id="seletor-semanas" class="seletor-semanas"></div>
+                <button type="button" class="btn-mes" onclick="mudarMes(1)" aria-label="Próximo mês" title="Próximo mês">›</button>
+            </nav>
+
+            <button type="button" onclick="limparConcluidas()">
+                Limpar tela
+            </button>
+        </footer>
+    </div>
+
+    <!-- Carrega a lógica após o DOM existir -->
+    <script src="script.js"></script>
+</body>
+</html>
