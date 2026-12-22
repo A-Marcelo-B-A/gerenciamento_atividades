@@ -55,4 +55,29 @@ O desenvolvimento priorizou uma interface clara e funcional, valorizando:
 ## 📂 Como executar o projeto
 
 Clone este repositório:
+
 git clone URL_DO_SEU_REPOSITORIO
+
+Acesse a pasta do projeto:
+
+cd atividades
+
+Abra o arquivo index.html no navegador.
+
+## 📚 Aprendizados
+
+Durante o desenvolvimento deste projeto, foram trabalhados conceitos de:
+
+Estruturação de páginas web.
+
+Desenvolvimento de layouts responsivos.
+
+Organização de código.
+
+Aplicação de conceitos de UX/UI.
+
+Criação de interfaces voltadas para necessidades reais de negócio.
+
+## 👨‍💻 Autor
+
+Desenvolvido por Marcelo Batista.
